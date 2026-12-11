@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>مستند پروژه X Simulator | دانشگاه اصفهان</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--<div id="prog"></div>-->
+<div id="cur"></div>
+<header></header>
+<button id="theme" aria-label="تغییر تم"></button>
+
+<div id="hero">
+    <div id="stage">
+        <div id="fly">
+            <div id="tilt"><h1 id="word" aria-label="Twitter"></h1></div>
+        </div>
+    </div>
+    <div id="logo"><img src="images/logo.png" alt="آرم دانشگاه اصفهان"
+                        onerror="this.outerHTML='<i class=\'fa-solid fa-building-columns\'></i>'"><span>دانشگاه اصفهان</span>
+    </div>
+    <div id="sub">X Simulator &nbsp;·&nbsp; Advanced Programming &nbsp;·&nbsp; University of Isfahan</div>
+    <div id="hint"><i class="fa-solid fa-mouse"></i> Scroll</div>
+</div>
+
+<main>
+    <section id="cover">
+        <div class="sh rv">
+            <div class="ic"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h2>پروژهٔ درس برنامه‌نویسی پیشرفته</h2><span class="tag">#Advanced_Programming</span></div>
+        <div class="box rv">
+            <div class="th">
+                <div class="av"><i class="fa-solid fa-building-columns"></i></div>
+                <div><b>دانشکده مهندسی کامپیوتر اصفهان <i class="fa-solid fa-circle-check vf"
+                                                          style="color:var(--gold)"></i></b><span dir="ltr">@UI_CompEng · 24 April 2026</span>
+                </div>
+            </div>
+            <p style="font-size:19px">💎 پروژه درس برنامه‌نویسی پیشرفته | دانشگاه اصفهان<br>💫 شبیه‌ساز پلتفرم X (توییتر
+                سابق)</p>
+            <p><span class="chip">#مهندسی_کامپیوتر</span><span class="chip">#Programming_Advanced</span><span
+                    class="chip">#دانشگاه_اصفهان</span></p>
+            <div class="acts"><span><i class="fa-regular fa-comment"></i>34</span><span><i
+                    class="fa-solid fa-retweet"></i>32</span><span class="lk"><i
+                    class="fa-solid fa-heart"></i>146</span><span><i class="fa-solid fa-chart-simple"></i>701</span>
+            </div>
+        </div>
+        <div class="box rv" style="margin-inline-start:34px"><p class="mu" style="font-size:13px"><i
+                class="fa-solid fa-share"></i> پاسخ به <span class="ht" dir="ltr">@UI_CompEng</span></p>
+            <div class="th">
+                <div class="av" style="width:42px;height:42px;font-size:17px"><i class="fa-solid fa-user"></i></div>
+                <div><b>امیرعلی گلی <i class="fa-solid fa-circle-check vf"></i></b><span dir="ltr">@MrGoli79 · 24 April 2026</span>
+                </div>
+            </div>
+            <p>بترکونید بچه‌ها! قدرت بچه‌های دانشگاه اصفهان رو نشون بدید 😎🔥</p>
+            <p><span class="chip">#JavaFX</span><span class="chip">#Java</span><span
+                    class="chip">#XSimulator</span><span class="chip">#MVC</span><span class="chip">#جاوا</span></p>
+        </div>
+        <div class="box rv"><h3><i class="fa-solid fa-users"></i>اعضای تیم طراحی پروژه</h3>
+            <p><span class="chip" style="font-size:15px;padding:4px 16px"><i
+                    class="fa-solid fa-user"></i> امیرعلی گلی</span><span class="chip"
+                                                                          style="font-size:15px;padding:4px 16px"><i
+                    class="fa-solid fa-user"></i> فرنوش ایزدیار</span><span class="chip"
+                                                                            style="font-size:15px;padding:4px 16px"><i
+                    class="fa-solid fa-user"></i> علی طالبی</span><span class="chip"
+                                                                        style="font-size:15px;padding:4px 16px"><i
+                    class="fa-solid fa-user"></i> امیرحسین کریمی زارچی</span><span class="chip"
+                                                                                   style="font-size:15px;padding:4px 16px"><i
+                    class="fa-solid fa-user"></i> امیرحسین احمدی‌فرد</span><span class="chip"
+                                                                                 style="font-size:15px;padding:4px 16px"><i
+                    class="fa-solid fa-user"></i> عرفان رحمت</span><span class="chip"
+                                                                         style="font-size:15px;padding:4px 16px"><i
+                    class="fa-solid fa-user"></i> محمدرضا رستمی</span></p></div>
+    </section>
+
+    <section id="toc">
+        <div class="sh rv">
+            <div class="ic"><i class="fa-solid fa-list"></i></div>
+            <h2>فهرست مطالب</h2><span class="tag">#table_of_contents</span></div>
+        <div class="grid rv" id="tocg"></div>
+    </section>
+
+    <section id="intro">
+        <div class="sh rv">
+            <div class="ic"><i class="fa-solid fa-circle-info"></i></div>
+            <h2>معرفی پروژه</h2><span class="tag">#intro</span></div>
+        <div class="box rv"><p>در این پروژه یک <b>شبیه‌ساز پلتفرم X (توییتر سابق)</b> با زبان جاوا و رابط گرافیکی JavaFX
+            و معماری <b>MVC</b> پیاده‌سازی می‌شود. هدف، سنجش درک شما از شی‌گرایی (محصورسازی، ارث‌بری، چندریختی) است.</p>
+            <div id="feat" style="margin-top:10px"></div>
+        </div>
+    </section>
+
+    <section id="notes">
+        <div class="sh rv">
+            <div class="ic" style="background:var(--gold);color:#000"><i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h2>تحویل و نکات مهم</h2><span class="tag">#rules</span></div>
+        <div class="grid" id="noteg"></div>
+    </section>
+
+    <section id="ents">
+        <div class="sh rv">
+            <div class="ic" style="background:var(--vio)"><i class="fa-solid fa-sitemap"></i></div>
+            <h2>A) موجودیت‌ها و سلسله‌مراتب ارث‌بری</h2><span class="tag">#entities</span></div>
+        <div class="box rv">
+            <ul class="tree">
+                <li><span class="nd ab">Account (abstract)</span>
+                    <ul>
+                        <li><span class="nd sg">Admin (Singleton)</span></li>
+                        <li><span class="nd ab">User (abstract)</span>
+                            <ul>
+                                <li><span class="nd">NormalUser</span></li>
+                                <li><span class="nd ab">PremiumUser (abstract)</span>
+                                    <ul>
+                                        <li><span class="nd">Blue</span></li>
+                                        <li><span class="nd">Gold</span></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li><span class="nd">Post</span></li>
+                <li><span class="nd ab">File (abstract)</span>
+                    <ul>
+                        <li><span class="nd">Video</span></li>
+                        <li><span class="nd">Image</span></li>
+                    </ul>
+                </li>
+                <li><span class="nd">Hashtag</span> <span class="nd">Report</span> <span class="nd sg">Database (Singleton)</span>
+                </li>
+            </ul>
+            <p class="mu" style="margin-top:12px"><span class="chip v">خط‌چین = کلاس انتزاعی</span><span class="chip g">طلایی = Singleton</span>
+            </p></div>
+        <div class="sh rv" style="margin-top:30px">
+            <div class="ic" style="background:var(--green)"><i class="fa-solid fa-table-list"></i></div>
+            <h2>B) ویژگی‌ها</h2><span class="tag">#fields</span></div>
+        <div class="grid" id="fieldg"></div>
+    </section>
+
+    <section id="ops">
+        <div class="sh rv">
+            <div class="ic" style="background:var(--pink)"><i class="fa-solid fa-gears"></i></div>
+            <h2>C) عملکردها و عملیات</h2><span class="tag">#operations</span></div>
+        <div id="opsg"></div>
+    </section>
+
+    <section id="desc">
+        <div class="sh rv">
+            <div class="ic" style="background:var(--green)"><i class="fa-solid fa-book-open"></i></div>
+            <h2>D) توضیحات عملکردها</h2><span class="tag">#details</span></div>
+        <p class="mu rv" style="margin-bottom:12px">پیاده‌سازی این موارد باید دقیقاً مطابق مستند باشد. روی هر مورد
+            بزنید.</p>
+        <div id="acc"></div>
+        <div class="box rv"><h3><i class="fa-solid fa-coins"></i>جدول کسر توکن هنگام ایجاد پست</h3>
+            <table>
+                <tr>
+                    <th>نوع کاربر</th>
+                    <th>هزینه</th>
+                    <th>با فایل پیوست</th>
+                    <th>سقف شارژ روزانه (امتیازی)</th>
+                </tr>
+                <tr>
+                    <td>عادی</td>
+                    <td>تعداد کاراکترها</td>
+                    <td>+۱۰</td>
+                    <td>۲۵۰</td>
+                </tr>
+                <tr>
+                    <td><span class="chip">Blue</span></td>
+                    <td>نصف کاراکترها</td>
+                    <td>+۵</td>
+                    <td>۴۰۰</td>
+                </tr>
+                <tr>
+                    <td><span class="chip g">Gold</span></td>
+                    <td>ثابت ۵ توکن</td>
+                    <td>—</td>
+                    <td>۶۰۰</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <section id="ui">
+        <div class="sh rv">
+            <div class="ic"><i class="fa-solid fa-palette"></i></div>
+            <h2>E) گرافیک و رابط کاربری</h2><span class="tag">#ui</span></div>
+        <p class="mu rv" style="margin-bottom:12px">صفحه‌ها فقط جهت آشنایی‌اند؛ لازم نیست دقیقاً مشابه پیاده‌سازی شوند.
+            صفحه‌هایی که نیاز به بازگشت دارند باید دکمهٔ <b>Back</b> داشته باشند و نتیجهٔ هر عملیات (موفق یا خطا) نمایش
+            داده شود.</p>
+        <div class="grid" id="uig"></div>
+    </section>
+
+    <section id="flow">
+        <div class="sh rv">
+            <div class="ic" style="background:var(--vio)"><i class="fa-solid fa-route"></i></div>
+            <h2>F) روند اجرای برنامه</h2><span class="tag">#flow</span></div>
+        <div class="fl" id="flowg"></div>
+    </section>
+
+    <section id="impl">
+        <div class="sh rv">
+            <div class="ic" style="background:var(--green)"><i class="fa-solid fa-code"></i></div>
+            <h2>نکات پیاده‌سازی</h2><span class="tag">#implementation</span></div>
+        <div class="grid" id="implg"></div>
+    </section>
+</main>
+
+<!--<footer>دانشگاه اصفهان · دانشکده مهندسی کامپیوتر · X Simulator © 2026</footer>-->
+<footer>
+    <div id="sig" class="rv">
+        <div class="th">
+            <div class="av">N</div>
+            <div><b><span class="nm">NYK</span> <i class="fa-solid fa-circle-check vf"></i></b><span dir="ltr">@NYK · Designer &amp; Developer</span>
+            </div>
+            <button id="flw">Follow</button>
+        </div>
+        <p><span class="ht" dir="ltr">#NYK</span> <span class="ht" dir="ltr">#X_Simulator</span> <span class="ht" dir="ltr">#University_Isfahan</span></p>
+        <span id="lk"><i class="fa-regular fa-heart"></i><b id="lkn">0</b></span>
+    </div>
+    دانشگاه اصفهان · دانشکده مهندسی کامپیوتر · X Simulator © 2026
+</footer>
+<div id="dock">
+    <button id="top" aria-label="بالا"><i class="fa-solid fa-arrow-up"></i>#Top</button>
+    <div id="ring"><span id="fill"></span><b><span id="num">۰</span>٪</b><i class="fa-solid fa-check"></i></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
