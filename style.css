@@ -156,3 +156,11 @@ footer{text-align:center;color:var(--mu);border-top:1px solid var(--line);paddin
 #theme{position:fixed;top:11px;left:18px;z-index:96;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--blue);font-size:16px;cursor:none;transition:.3s}
 #theme:hover{border-color:var(--blue);transform:rotate(25deg) scale(1.08);box-shadow:0 8px 24px #1d9bf044}
 html.tt *{transition:background-color .45s,color .45s,border-color .45s!important}
+@media(max-width:700px){
+    :root{--fs:23vw;--lift:64px;--gap:18px;--lg:46px}
+    #hero{height:85svh}
+    #stage{height:100svh;padding:0 0 calc(var(--lift)*2)}
+    #logo{bottom:calc(50% + var(--lift) + var(--fs)*.55 + var(--lg))}
+    #sub{top:calc(50% - var(--lift) + var(--fs)*.55 + var(--gap));font-size:12px;padding:0 16px;gap:6px 20px}
+    #sub span+span:before{display:none}
+    #hint{bottom:19svh}}

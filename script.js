@@ -73,10 +73,18 @@ fill('#implg', [['fa-fingerprint', 'شناسهٔ یکتا', 'شناسه‌ها �
 const fly = $('#fly'), tilt = $('#tilt'), logo = $('#logo'), sub = $('#sub'), hint = $('#hint');
 $('#word').innerHTML = [...'TWITTER'].map((c, i) => `<span style="--i:${i}" data-c="${c}">${c}</span>`).join('');
 
+let cy0=innerHeight/2;
+function measure(){const t=fly.style.transform;fly.style.transform='none';const r=fly.getBoundingClientRect();cy0=r.top+r.height/2;fly.style.transform=t}
+measure();
+addEventListener('resize',()=>{measure();onScroll()});
+addEventListener('load',()=>{measure();onScroll()});
+if(document.fonts)document.fonts.ready.then(()=>{measure();onScroll()});
+
 function onScroll() {
+    const lift=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lift'))||0;
     const y = scrollY, h = innerHeight, p = Math.min(y / (h * .6), 1), e = 1 - Math.pow(1 - p, 3),
         k = 1 + e * (26 / fly.offsetHeight - 1);
-    fly.style.transform = `translateY(${-e*(h/2+70-31)}px) scale(${k})`;
+    fly.style.transform=`translateY(${-e*(cy0-31)}px) scale(${k})`;
     if (p > .25) tilt.style.transform = '';
     logo.style.opacity = sub.style.opacity = hint.style.opacity = Math.max(1 - p * 3, 0);
     // $('#prog').style.width = 100 * y / (document.documentElement.scrollHeight - h) + '%';
@@ -87,12 +95,9 @@ function onScroll() {
 addEventListener('scroll', onScroll, {passive: true});
 onScroll();
 fly.onclick = () => scrollTo({top: 0});
-addEventListener('mousemove', e => {
-    if (scrollY > innerHeight * .15) return;
-    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    tilt.style.transform = `rotateY(${x * 38}deg) rotateX(${-y * 34}deg)`;
-    logo.style.translate = `${x * -26}px ${y * -18}px`
-});
+function aim(cx,cy){if(scrollY>innerHeight*.15)return;const x=cx/innerWidth-.5,y=cy/innerHeight-.5;tilt.style.transform=`rotateY(${x*38}deg) rotateX(${-y*34}deg)`;logo.style.translate=`${x*-26}px ${y*-18}px`}
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')aim(e.clientX,e.clientY)});
+addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){tilt.style.transform='';logo.style.translate=''}});
 /* cursor */
 const cur = $('#cur');
 let cx = 0, cy = 0, tx = 0, ty = 0;
