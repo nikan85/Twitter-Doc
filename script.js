@@ -70,11 +70,18 @@ const FL = [['fa-play', 'شروع برنامه', 'ادمین به‌صورت Sin
 fill('#flowg', FL, f => `<div class="box st rv"><h3><i class="fa-solid ${f[0]}"></i>${f[1]}</h3><div class="mu">${f[2]}</div></div>`);
 fill('#implg', [['fa-fingerprint', 'شناسهٔ یکتا', 'شناسه‌ها داخل برنامه ساخته می‌شوند و از ورودی نمی‌آیند.'], ['fa-database', 'Database Singleton', 'همهٔ دسترسی‌ها و تغییرات فقط از طریق این کلاس.'], ['fa-diagram-project', 'UML (امتیازی)', 'قبل از کدنویسی نمودار UML کلاس‌ها را بکشید.'], ['fa-sliders', 'کنترلرهای جدا', 'برای هر موجودیت اصلی مثل UserController و PostController.'], ['fa-broom', 'کد تمیز', 'رعایت اصول شی‌گرایی و Clean Code در نمره اثر دارد.'], ['fa-window-maximize', 'JavaFX', 'رابط کاملاً گرافیکی با JavaFX، و تحویل طبق چک‌پوینت‌ها.']], n => box(n[0], n[1], n[2]).replace('class="box rv"', 'class="box rv" style="margin:0"'));
 /* hero fly + tilt */
-const fly = $('#fly'), tilt = $('#tilt'), logo = $('#logo'), sub = $('#sub'), hint = $('#hint');
+const fly = $('#fly'), tilt = $('#tilt'), logo = $('#logo'), lg = $('#lg'), cap = $('#cap'),sub = $('#sub'), hint = $('#hint');
+const flt=$('#float');
+const P=[['hashtag',8,12,.8],['heart',88,10,.6],['at',20,32,.3],['retweet',78,28,.9],['comment',6,54,.5],['chart-simple',92,50,.35],['share',14,80,.85],['bookmark',84,76,.55],['circle-check',50,7,.25],['bolt',50,90,.7],['heart',32,12,.2],['hashtag',68,14,.45],['at',72,88,.3],['retweet',30,88,.5],
+    ['comment',95,26,.2],['chart-simple',4,32,.35],['bookmark',40,20,.8],['bolt',62,22,.25]];
+P.forEach((q,n)=>{if(innerWidth<700&&n>=14)return;const el=document.createElement('i'),d=q[3];
+    el.className='fa-solid fa-'+q[0];
+    const v={x:q[1]+'%',y:q[2]+'%',s:(14+d*34)+'px',o:(.08+d*.3).toFixed(2),b:((1-d)*2.5).toFixed(1)+'px',d:(d*60-15).toFixed(1),t:(3+n*7%5)+'s',dl:-(n*1.3%6)+'s',a:(n%2?-1:1)*(16+n*11%28)+'px',r0:(n*37%40-20)+'deg',r1:(n*53%40-20)+'deg'};
+    for(const k in v)el.style.setProperty('--'+k,v[k]);flt.appendChild(el)});
 $('#word').innerHTML = [...'TWITTER'].map((c, i) => `<span style="--i:${i}" data-c="${c}">${c}</span>`).join('');
 
-let cy0=innerHeight/2;
-function measure(){const t=fly.style.transform;fly.style.transform='none';const r=fly.getBoundingClientRect();cy0=r.top+r.height/2;fly.style.transform=t}
+let cy0=innerHeight/2,lx0=0,ly0=0;
+function measure(){const t=fly.style.transform,u=lg.style.transform;fly.style.transform=lg.style.transform='none';const r=fly.getBoundingClientRect(),q=lg.getBoundingClientRect();cy0=r.top+r.height/2;lx0=q.left+q.width/2;ly0=q.top+q.height/2;fly.style.transform=t;lg.style.transform=u}
 measure();
 addEventListener('resize',()=>{measure();onScroll()});
 addEventListener('load',()=>{measure();onScroll()});
@@ -85,9 +92,12 @@ function onScroll() {
     const y = scrollY, h = innerHeight, p = Math.min(y / (h * .6), 1), e = 1 - Math.pow(1 - p, 3),
         k = 1 + e * (26 / fly.offsetHeight - 1);
     fly.style.transform=`translateY(${-e*(cy0-31)}px) scale(${k})`;
-    if (p > .25) tilt.style.transform = '';
-    logo.style.opacity = sub.style.opacity = hint.style.opacity = Math.max(1 - p * 3, 0);
-    // $('#prog').style.width = 100 * y / (document.documentElement.scrollHeight - h) + '%';
+    const k2 = 1 + e * (40 / lg.offsetWidth - 1);
+    lg.style.transform = `translate(${e * (innerWidth - 44 - lx0)}px, ${-e * (ly0 - 31)}px) scale(${k2})`;
+    if (p > .25) { tilt.style.transform = ''; logo.style.translate = ''; }
+    cap.style.opacity = sub.style.opacity = hint.style.opacity = Math.max(1 - p * 3, 0);
+    flt.style.opacity = Math.max(1 - p * 2.5, 0);
+    flt.style.visibility = p >= 1 ? 'hidden' : 'visible';
     const r=Math.min(y/(document.documentElement.scrollHeight-h),1);$('#fill').style.width=r*100+'%';$('#num').textContent=Math.round(r*100).toLocaleString('fa-IR');$('#ring').classList.toggle('done',r>=.995);
     $('#top').classList.toggle('on', y > h)
 }
@@ -95,7 +105,8 @@ function onScroll() {
 addEventListener('scroll', onScroll, {passive: true});
 onScroll();
 fly.onclick = () => scrollTo({top: 0});
-function aim(cx,cy){if(scrollY>innerHeight*.15)return;const x=cx/innerWidth-.5,y=cy/innerHeight-.5;tilt.style.transform=`rotateY(${x*38}deg) rotateX(${-y*34}deg)`;logo.style.translate=`${x*-26}px ${y*-18}px`}
+lg.onclick = () => scrollTo({top: 0});
+function aim(cx,cy){if(scrollY>innerHeight*.15)return;const x=cx/innerWidth-.5,y=cy/innerHeight-.5;tilt.style.transform=`rotateY(${x*38}deg) rotateX(${-y*34}deg)`;logo.style.translate=`${x*-26}px ${y*-18}px`;flt.style.setProperty('--px',x*2);flt.style.setProperty('--py',y*2)}
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')aim(e.clientX,e.clientY)});
 addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){tilt.style.transform='';logo.style.translate=''}});
 /* cursor */
@@ -199,3 +210,21 @@ function setTheme(t){root.dataset.theme=t;th.innerHTML=t==='light'?'<i class="fa
 let saved;try{saved=localStorage.getItem('th')}catch(e){}
 setTheme(saved||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
 th.onclick=()=>{root.classList.add('tt');setTheme(root.dataset.theme==='light'?'dark':'light');setTimeout(()=>root.classList.remove('tt'),500)};
+
+/* ناوبری کناری: آیکون + کارت توییتی + بزرگ‌نمایی داک */
+(function(){
+    const T=[['cover','پروژهٔ درس','#AP','fa-graduation-cap','توییت دانشکده و اعضای تیم طراحی'],['toc','فهرست مطالب','#TOC','fa-list','دسترسی سریع به همهٔ بخش‌ها'],['intro','معرفی پروژه','#Intro','fa-circle-info','شبیه‌ساز X با JavaFX'],['notes','تحویل و نکات مهم','#Rules','fa-triangle-exclamation','قوانین، تقلب و نکات نمره‌دهی'],['ents','موجودیت‌ها','#Entities','fa-sitemap','درخت ارث‌بری و ویژگی‌های کلاس‌ها'],['ops','عملکردها','#Operations','fa-gears','عملیات کاربر، ادمین، پست و هشتگ'],['desc','توضیحات عملکردها','#Details','fa-book-open','شرح دقیق هر متد و جدول توکن'],['ui','رابط کاربری','#UI','fa-palette','۱۱ صفحهٔ گرافیکی همراه با نمونه'],['flow','روند اجرا','#Flow','fa-route','از شروع برنامه تا پنل ادمین'],['impl','نکات پیاده‌سازی','#Implementation','fa-code','Singleton، کنترلرها و JavaFX']];
+    const el=document.createElement('nav');el.id='dots';
+    el.innerHTML=T.map(t=>`<a href="#${t[0]}" aria-label="${t[1]}"><i class="fa-solid ${t[3]}"></i><em><div class="dc-h"><div class="dc-av"><i class="fa-solid ${t[3]}"></i></div><div><b>${t[1]}</b><small>${t[2]}</small></div></div><div class="dc-p">${t[4]}</div></em></a>`).join('');
+    document.body.appendChild(el);
+    const as=[...el.children],secs=T.map(t=>document.getElementById(t[0]));
+    function upd(){
+        el.classList.toggle('show',scrollY>innerHeight*.7);
+        let a=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=innerHeight*.35)a=i});
+        as.forEach((x,i)=>{x.classList.toggle('on',i===a);x.classList.toggle('past',i<a)});
+        const r0=as[0].getBoundingClientRect(),r1=as[a].getBoundingClientRect();el.style.setProperty('--f',(r1.top-r0.top)+'px');}
+    addEventListener('scroll',upd,{passive:true});upd();
+    addEventListener('resize',upd);
+    el.addEventListener('mousemove',e=>as.forEach(a=>{const r=a.getBoundingClientRect(),d=Math.abs(e.clientY-(r.top+r.height/2));a.firstChild.style.setProperty('--s',(1+Math.max(0,1-d/80)*.5).toFixed(2))}));
+    el.addEventListener('mouseleave',()=>as.forEach(a=>a.firstChild.style.setProperty('--s',1)));
+})();
